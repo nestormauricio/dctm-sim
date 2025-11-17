@@ -1,0 +1,24 @@
+{
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "name": "sqlite_documentum",
+            "group": "sqlite_documentum",
+            "database": "C:\\Users\\USER\\Downloads\\DocumentumSim\\DocumentumSim.db"
+        },
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "database": "C:\\Users\\USER\\Downloads\\DocumentumSim\\DocumentumSim.db",
+            "name": "f",
+            "group": "f"
+        },
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "database": "${workspaceFolder:dctm-sim}/repo.db",
+            "name": "repo.db"
+        }
+    ]
+}
