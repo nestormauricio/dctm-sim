@@ -1,6 +1,7 @@
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 
 public class Main {
@@ -11,7 +12,11 @@ public class Main {
 
             System.out.println("Llamando API: " + endpoint);
 
-            URL url = new URL(endpoint);
+            // URL url = new URL(endpoint);
+
+            URI uri = URI.create(endpoint);
+            URL url = uri.toURL();
+
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
 
             con.setRequestMethod("GET");

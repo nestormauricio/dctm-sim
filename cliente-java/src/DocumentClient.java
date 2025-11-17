@@ -1,8 +1,12 @@
 import java.io.*;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+
+import java.net.URI;
+import java.net.URL;
 
 public class DocumentClient {
 
@@ -10,7 +14,11 @@ public class DocumentClient {
 
     // ----------------- GET simple (JSON) -----------------
     public static String httpGet(String path) throws Exception {
-        URL url = new URL(BASE + path);
+        // URL url = new URL(BASE + path);
+
+        URI uri = URI.create(BASE + path);
+        URL url = uri.toURL();
+
         HttpURLConnection con = (HttpURLConnection) url.openConnection();
         con.setRequestMethod("GET");
         con.setRequestProperty("Accept", "application/json");
@@ -30,7 +38,11 @@ public class DocumentClient {
     // -----------------
     public static String postFileCreate(String objectName, String ownerName, String filePath) throws Exception {
         String boundary = "----Boundary" + System.currentTimeMillis();
-        URL url = new URL(BASE + "/document/create");
+        // URL url = new URL(BASE + "/document/create");
+
+        URI uri = URI.create(BASE + "/document/create");
+        URL url = uri.toURL();
+
         HttpURLConnection con = (HttpURLConnection) url.openConnection();
         con.setDoOutput(true);
         con.setRequestMethod("POST");
@@ -88,7 +100,11 @@ public class DocumentClient {
     // ----------------- POST simple (x-www-form-urlencoded) para start workflow
     // -----------------
     public static String postForm(String path, String[][] params) throws Exception {
-        URL url = new URL(BASE + path);
+        // URL url = new URL(BASE + path);
+
+        URI uri = URI.create(BASE + path);
+        URL url = uri.toURL();
+
         StringBuilder postData = new StringBuilder();
         for (int i = 0; i < params.length; i++) {
             if (i > 0)
